@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://davidzombori-netizen.github.io/sitemap.xml
