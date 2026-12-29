@@ -1,5 +1,7 @@
 # ζ-Prism | Spectral Arithmetic Research
 
+[![DOI 10.5281/zenodo.25418230](https://zenodo.org/badge/DOI/10.5281/zenodo.25418230.svg)](https://doi.org/10.5281/zenodo.25418230)
+
 **[Academic research page](https://davidzombori-netizen.github.io/)** · **[Full manuscript (PDF)](https://davidzombori-netizen.github.io/Zeta_Prism_manuscript.pdf)** · **[Zenodo record](https://doi.org/10.5281/zenodo.25418230)**
 
 Independent mathematical and computational research by **Dejvid Zombori (David Zombori)** · [ORCID 0009-0002-8512-1102](https://orcid.org/0009-0002-8512-1102).
