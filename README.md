@@ -22,6 +22,30 @@ The ζ-Prism framework studies conditional prime number reconstruction from fini
 
 These are conditional certificate-replay results, not a proof of RH. Independent verification of numerical enclosures and autonomous certificate rediscovery remain open. The original Zenodo deposit contains the authoritative manuscript and supplementary materials. This repository hosts an identical public copy of the preprint PDF and the academic landing page; it does not contain unreleased software or restricted datasets.
 
+## Research questions: reconstructing primes from zeta zeros
+
+### Can prime numbers be reconstructed from Riemann zeta zeros?
+
+The Riemann explicit formula relates the nontrivial zeta zeros to weighted prime and prime-power counts. ζ-Prism investigates a more specific inverse problem: certifying individual prime and composite labels from a finite Riemann zeta spectrum using discrete arithmetic constraints.
+
+### How many prime numbers can be recovered from a finite Riemann spectrum?
+
+In the reported benchmark, using 2,001,052 positive zeta-zero ordinates, the frozen certificate classifies every integer from 2 through 901,426. Across integers up to one million, it identifies 71,384 primes and 909,609 composites, leaving 19,006 candidates unresolved. These results are conditional on the assumptions described in the manuscript.
+
+### Can exact prime classification go beyond the Fourier resolution limit?
+
+The reported complete classification endpoint is 5.00121 times the nominal Fourier scale T/(2π). This spectral–arithmetic super-resolution uses a known discrete amplitude alphabet and overlapping constraints; it does not imply a universal violation of Fourier resolution limits for arbitrary signals.
+
+### How does the Riemann–von Mangoldt explicit formula help identify individual primes?
+
+The method uses inequalities derived from smoothed explicit formulae and the discrete possible values of the normalized von Mangoldt function. Certified Collective Discrete Spectral Inversion (CCDSI) excludes impossible candidate values by exact integer comparisons, rather than estimating primality from a continuous wave sum alone.
+
+### Does ζ-Prism prove the Riemann hypothesis?
+
+No. The reported certificate replay is conditional on the Riemann hypothesis, zero-list completeness and accuracy, valid numerical enclosures and correct verification. Independent verification and autonomous rediscovery of the complete certificate remain open.
+
+[Read the academic overview and research questions](https://davidzombori-netizen.github.io/#research-questions).
+
 ## Cite
 
 Zombori, D. (2026). *Certified Spectral–Arithmetic Super-Resolution: Exact Prime Classification Beyond the Nominal Fourier Scale*. Zenodo. https://doi.org/10.5281/zenodo.25418230
