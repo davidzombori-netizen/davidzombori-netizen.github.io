@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the original archived preprint below, not the GitHub mirror. This repository does not release the research software."
+title: "ζ-Prism | Spectral Arithmetic Research (academic manuscript mirror)"
+authors:
+  - family-names: Zombori
+    given-names: Dejvid
+    orcid: "https://orcid.org/0009-0002-8512-1102"
+url: "https://davidzombori-netizen.github.io/"
+repository-code: "https://github.com/davidzombori-netizen/davidzombori-netizen.github.io"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Certified Spectral–Arithmetic Super-Resolution: Exact Prime Classification Beyond the Nominal Fourier Scale"
+  authors:
+    - family-names: Zombori
+      given-names: Dejvid
+      orcid: "https://orcid.org/0009-0002-8512-1102"
+  year: 2026
+  month: 12
+  date-published: 2026-12-19
+  doi: "10.5281/zenodo.25418230"
+  url: "https://doi.org/10.5281/zenodo.25418230"
+  publisher:
+    name: Zenodo
+  version: "1"
+  notes: "Research preprint. Conditional frozen certificate replay; not a peer-reviewed journal publication."
