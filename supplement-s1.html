@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Supplement S1: Analytic details and verification record | ζ-Prism</title><meta name="description" content="Analytic supplement S1 to the ζ-Prism preprint: Fourier normalization, tail bounds, numerical contract, integer certificate and reproducibility record."><link rel="canonical" href="https://davidzombori-netizen.github.io/supplement-s1.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "headline": "Supplement S1: Analytic details and verification record", "name": "Supplement S1: Analytic details and verification record", "url": "https://davidzombori-netizen.github.io/supplement-s1.html", "author": {"@type": "Person", "name": "Dejvid Zombori", "url": "https://orcid.org/0009-0002-8512-1102"}, "datePublished": "2026-12-19", "inLanguage": "en", "description": "Analytic supplement S1 to the ζ-Prism preprint: Fourier normalization, tail bounds, numerical contract, integer certificate and reproducibility record.", "isPartOf": {"@type": "ScholarlyArticle", "name": "Certified Spectral–Arithmetic Super-Resolution: Exact Prime Classification Beyond the Nominal Fourier Scale", "identifier": "https://doi.org/10.5281/zenodo.25418230"}, "license": "https://creativecommons.org/licenses/by/4.0/"}</script><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f7fb;color:#17283f;font:17px/1.65 Georgia,serif}main{max-width:980px;margin:auto;background:#fff;padding:clamp(18px,4vw,48px);min-height:100vh}nav,.meta,.notice,.toc,.benchmark,footer{font-family:system-ui,-apple-system,sans-serif}a{color:#14539b;text-underline-offset:3px}a:hover{color:#0a2b65}nav{display:flex;flex-wrap:wrap;gap:12px 24px;border-bottom:1px solid #cedbea;padding:0 0 16px;font-size:15px}h1,h2,h3{color:#163d76;line-height:1.2;overflow-wrap:break-word}h1{font-size:clamp(26px,4vw,38px)}h2{font-size:26px;margin-top:1.8em}h3{font-size:21px;margin-top:1.5em}.meta{font-size:15px}.notice{font-size:15px;background:#eff5fc;border-left:4px solid #2c69a7;padding:15px 20px;margin:20px 0}.toc{background:#f7f9fd;padding:15px 24px;border:1px solid #d5e0ed;border-radius:8px;font-size:15px}.toc ul{margin:.5em 0;columns:2;column-gap:30px}math{font-size:1.03em}math[display=block]{display:block;max-width:100%;overflow-x:auto;padding:.45em 0;margin:.8em 0 .1em}.equation-number{display:block;text-align:right;font-size:.9em;color:#334d77;margin:-.2em .3em .6em}table{border-collapse:collapse;min-width:100%;font-size:15px}caption{text-align:left;color:#334d77;padding:.5em 0;font-weight:600}th,td{border-bottom:1px solid #dce5ef;padding:8px 10px;vertical-align:top}thead{background:#edf3f9}.table-scroll{overflow:auto;max-width:100%;margin:1em 0}figure{margin:1.5em 0}figure img{max-width:100%;height:auto}figcaption{font-size:15px;color:#334d77}code{overflow-wrap:anywhere;font-size:.9em}.proposition,.theorem,.example{border-left:3px solid #80abd5;padding:0 0 0 1em;margin:1.4em 0}.proof{margin:1em 0}footer{margin-top:3em;font-size:14px;color:#486080;border-top:1px solid #dce5ef;padding-top:1em}@media(max-width:600px){body{font-size:16px}.toc ul{columns:1}main{padding:18px}h2{font-size:22px}}</style></head><body><main><nav aria-label="Research navigation"><a href="/">ζ-Prism research home</a><a href="/manuscript.html">Main article (HTML)</a><a href="/supplement-s1.html">Supplement S1 (HTML)</a><a href="https://zenodo.org/records/25418230">Archived materials</a><a href="https://zeta-prism.blogspot.com/">Research blog</a></nav><article><header><h1>Supplement S1: Analytic details and verification record</h1><p class="meta"><strong>Dejvid Zombori</strong> · Independent Researcher, Croatia · <a href="mailto:david.zombori@gmail.com">david.zombori@gmail.com</a><br><a href="https://orcid.org/0009-0002-8512-1102">ORCID 0009-0002-8512-1102</a><br>Preprint | December 2026 | Version 1.0</p><p class="meta"><a href="https://doi.org/10.5281/zenodo.25418230"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25418230.svg" alt="DOI 10.5281/zenodo.25418230"></a> &nbsp; <a href="/Zeta_Prism_S1.pdf">Download original PDF</a></p></header><aside class="notice">This is the HTML reading version of Supplement S1, not a separate publication. Cite the main preprint using the DOI above. The computational results are conditional; independent verification of numerical enclosures and autonomous certificate rediscovery remain open.</aside><div class="toc"><strong>Contents</strong><ul><li><a href="#fourier-normalization-and-the-origin">1 Fourier normalization and the origin</a></li><li><a href="#positive-centers-and-the-two-tails">2 Positive centers and the two tails</a></li><li><a href="#numerical-contract">3 Numerical contract</a></li><li><a href="#inspecting-a-certificate">4 Inspecting a certificate</a></li><li><a href="#reproducibility-and-limits">5 Reproducibility and limits</a></li><li><a href="#references">References</a></li></ul></div><div class="center">
+<p>Supplement to <em>Certified Spectral–Arithmetic Super-Resolution:
+Exact Prime Classification Beyond the Nominal Fourier Scale</em></p>
+</div>
+<p>This supplement fixes the conventions and records the checks for
+MASTER RC2. The main article gives the abstract preservation theorem.
+Sections 1 and 2 below derive the analytic identities. Section 3
+specifies the numerical contract that remains subject to audit. Sections
+4 and 5 describe what can be checked with the two accompanying
+archives.</p>
+<h2 data-number="1" id="fourier-normalization-and-the-origin"><span class="header-section-number">1</span> Fourier normalization and the
+origin</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>f</mi><mi>q</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mi>/</mi><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\phi(u)=f_q(u/d)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∫</mo><mi>ℝ</mi></msub><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><mi>t</mi><mi>u</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">F(t)=\int_{\mathbb R}\phi(u)e^{-itu}\,du</annotation></semantics></math>
+as in the article. Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H_s(t)=F(t)\cos(st)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>+</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">g_s(u)=(\phi(u-s)+\phi(u+s))/2</annotation></semantics></math>.
+In the convention
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>H</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∫</mo><mi>ℝ</mi></msub><msub><mi>H</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>π</mi><mi>i</mi><mi>v</mi><mi>t</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\widehat H_s(v)=\int_{\mathbb R}H_s(t)e^{-2\pi i vt}\,dt</annotation></semantics></math>,
+evenness gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>H</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>π</mi><msub><mi>g</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\widehat H_s(v)=2\pi g_s(2\pi v)</annotation></semantics></math>.
+The two prime terms in the Guinand–Weil formula <a href="#ref-cm">[1,
+Lemma 2.2]</a> thus give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>g</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2g_s(\log j)</annotation></semantics></math>
+after removing the factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>.
+The two poles contribute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>cosh</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2F(i/2)\cosh(s/2)</annotation></semantics></math>.
+The remaining archimedean expression is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" id="eq:s-1"><semantics><mrow><mi>−</mi><msub><mi>g</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>log</mo><mi>π</mi><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msub><mo>∫</mo><mi>ℝ</mi></msub><msub><mi>H</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>Re</mo><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>+</mo><mi>i</mi><mi>t</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:s-1}
+ -g_s(0)\log\pi+\frac{1}{2\pi}\int_{\mathbb R}H_s(t)
+       \operatorname{Re}\psi(1/4+it/2)\,dt .</annotation></semantics></math><span class="equation-number" aria-label="Equation S1">(S1)</span>
+By the integral for the digamma function <a href="#ref-dlmf">[2]</a>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" id="eq:s-2"><semantics><mrow><mo>Re</mo><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>+</mo><mi>i</mi><mi>t</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mfrac><mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>u</mi><mi>/</mi><mn>2</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>u</mi></mrow></msup></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:s-2}
+ \operatorname{Re}\psi(1/4+it/2)-\psi(1/4)
+ =2\int_0^\infty\frac{e^{-u/2}(1-\cos(tu))}{1-e^{-2u}}\,du .</annotation></semantics></math><span class="equation-number" aria-label="Equation S2">(S2)</span>
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>u</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;u\leq1</annotation></semantics></math>,
+use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msup><mi>t</mi><mn>2</mn></msup><msup><mi>u</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1-\cos(tu)\leq t^2u^2/2</annotation></semantics></math>
+and the integrability of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>H</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">t^2|H_s(t)|</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">q\geq4</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">u\geq1</annotation></semantics></math>,
+exponential decay in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+and integrability of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>H</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|H_s|</annotation></semantics></math>
+suffice. Absolute convergence therefore permits interchanging the
+integrals. The inverse transform gives the expression in equation (10)
+of the article.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&gt;</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">s&gt;h</annotation></semantics></math>
+the factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\phi(u-s)</annotation></semantics></math>
+confines the geometric expansion inside the integral to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>s</mi><mo>−</mo><mi>h</mi><mo>,</mo><mi>s</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[s-h,s+h]</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" id="eq:s-3"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mi>−</mi><mi>a</mi><mi>u</mi></mrow></msup><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>a</mi><mi>s</mi></mrow></msup><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\label{eq:s-3}
+ \int_0^\infty e^{-au}\phi(u-s)\,du=e^{-as}F(ia)</annotation></semantics></math><span class="equation-number" aria-label="Equation S3">(S3)</span>
+by evenness. The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">a=1/2</annotation></semantics></math>
+term cancels the negative-exponent part of the pole expression. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s=0</annotation></semantics></math>
+the prime sum vanishes since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>&lt;</mo><mo>log</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">h&lt;\log 2</annotation></semantics></math>,
+but the term in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g_s(0)</annotation></semantics></math>
+survives. The two evaluations must be kept separate.</p>
+<h3 data-number="1.1" id="evaluation-of-the-anchor"><span class="header-section-number">1.1</span> Evaluation of the anchor</h3>
+<p>Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>h</mi><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">y=e^{-h/2}</annotation></semantics></math>.
+Splitting the integral in equation (9) of the article at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>,
+its outer part is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" id="eq:s-4"><semantics><mrow><msubsup><mo>∫</mo><mi>h</mi><mi>∞</mi></msubsup><mfrac><msup><mi>e</mi><mrow><mi>u</mi><mi>/</mi><mn>2</mn></mrow></msup><mrow><mo>sinh</mo><mi>u</mi></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo>=</mo><mn>4</mn><msubsup><mo>∫</mo><mn>0</mn><mi>y</mi></msubsup><mfrac><mrow><mi>d</mi><mi>z</mi></mrow><mrow><mn>1</mn><mo>−</mo><msup><mi>z</mi><mn>4</mn></msup></mrow></mfrac><mo>=</mo><mo>log</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>y</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>y</mi></mrow></mfrac><mo>+</mo><mn>2</mn><mo>arctan</mo><mi>y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:s-4}
+ \int_h^\infty\frac{e^{u/2}}{\sinh u}\,du
+ =4\int_0^y\frac{dz}{1-z^4}
+ =\log\frac{1+y}{1-y}+2\arctan y .</annotation></semantics></math><span class="equation-number" aria-label="Equation S4">(S4)</span> For
+the inner part put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>u</mi><msup><mi>e</mi><mrow><mi>u</mi><mi>/</mi><mn>2</mn></mrow></msup><mi>/</mi><mo>sinh</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">K_0(u)=ue^{u/2}/\sinh u</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K_0(0)=1</annotation></semantics></math>,
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" id="eq:s-5"><semantics><mrow><msub><mi>M</mi><mi>j</mi></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mrow><mi>q</mi><mi>/</mi><mn>2</mn></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>f</mi><mi>q</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>v</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>v</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>j</mi><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:s-5}
+ M_j=\int_0^{q/2}(1-f_q(v))v^{j-1}\,dv,\qquad j\geq0 .</annotation></semantics></math><span class="equation-number" aria-label="Equation S5">(S5)</span>
+The spline is even and twice continuously differentiable, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>f</mi><mi>q</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1-f_q(v)=O(v^2)</annotation></semantics></math>
+near zero. The normalized spline
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>q</mi></msub><annotation encoding="application/x-tex">f_q</annotation></semantics></math>
+lies in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>
+because the convolution of symmetric unimodal indicators is maximal at
+zero. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mn>0</mn></msub><annotation encoding="application/x-tex">M_0</annotation></semantics></math>
+is finite. The piecewise polynomial formula
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" id="eq:s-6"><semantics><mrow><msub><mi>β</mi><mi>q</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mi>q</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>j</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>q</mi><mi>j</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>+</mo><mi>q</mi><mi>/</mi><mn>2</mn><mo>−</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mi>q</mi><mo>−</mo><mn>1</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">\label{eq:s-6}
+ \beta_q(v)=\frac{1}{(q-1)!}\sum_{j=0}^{q}(-1)^j
+        \binom{q}{j}(v+q/2-j)_+^{q-1}</annotation></semantics></math><span class="equation-number" aria-label="Equation S6">(S6)</span>
+gives rational polynomial coefficients on each integer subinterval. Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mo>+</mo></msub><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a_+=\max(a,0)</annotation></semantics></math>.
+Only integrals of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>v</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">v^{-1}</annotation></semantics></math>
+away from zero need logarithms.</p>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>≥</mo><mn>0</mn></mrow></msub><msub><mi>a</mi><mi>j</mi></msub><msup><mi>u</mi><mi>j</mi></msup></mrow><annotation encoding="application/x-tex">K_0(u)=\sum_{j\geq0} a_j u^j</annotation></semantics></math>.
+On
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|z|=1</annotation></semantics></math>
+one has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mo>sinh</mo><mi>z</mi><mi>/</mi><mi>z</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mo>sinh</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|\sinh z/z-1|\leq\sinh(1)-1</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>K</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><msup><mi>e</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mo>sinh</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|K_0(z)|\leq e^{1/2}/(2-\sinh(1))&lt;3</annotation></semantics></math>.
+There are no poles on or inside that circle. Cauchy’s estimate gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|a_j|\leq3</annotation></semantics></math>,
+whence the inner integral differs from
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" id="eq:s-7"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>48</mn></munderover><msub><mi>a</mi><mi>j</mi></msub><msup><mi>d</mi><mi>j</mi></msup><msub><mi>M</mi><mi>j</mi></msub><mspace width="1.0em"></mspace><mtext mathvariant="normal">by at most</mtext><mspace width="1.0em"></mspace><mfrac><mrow><mn>3</mn><msup><mi>h</mi><mn>49</mn></msup></mrow><mrow><mn>1</mn><mo>−</mo><mi>h</mi></mrow></mfrac><msub><mi>M</mi><mn>0</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:s-7}
+ \sum_{j=0}^{48}a_jd^j M_j
+ \quad\text{by at most}\quad \frac{3h^{49}}{1-h}M_0 .</annotation></semantics></math><span class="equation-number" aria-label="Equation S7">(S7)</span>
+RC2 combines this expression with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><msub><mi>γ</mi><mi mathvariant="normal">E</mi></msub><mo>−</mo><mi>π</mi><mi>/</mi><mn>2</mn><mo>−</mo><mn>3</mn><mo>log</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\psi(1/4)=-\gamma_{\mathrm{E}}-\pi/2-3\log 2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2F(i/2)</annotation></semantics></math>.
+The code uses interval arithmetic and an additional conversion
+allowance. The analytic estimate does not verify library rounding.</p>
+<h2 data-number="2" id="positive-centers-and-the-two-tails"><span class="header-section-number">2</span> Positive centers and the two
+tails</h2>
+<p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>m</mi><msup><mi>e</mi><mrow><mi>a</mi><mi>h</mi></mrow></msup></mrow><annotation encoding="application/x-tex">F(ia)\leq m e^{ah}</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a\geq0</annotation></semantics></math>,
+truncation of the series in equation (8) of the article after
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\ell=8</annotation></semantics></math>
+leaves a nonnegative sum bounded above by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" id="eq:s-8"><semantics><mrow><msub><mi>R</mi><mn>8</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>m</mi><mo>exp</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>37</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:s-8}
+ R_8(s)=\frac{m\exp[-(37/2)(s-h)]}{1-\exp[-2(s-h)]}.</annotation></semantics></math><span class="equation-number" aria-label="Equation S8">(S8)</span>
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mn>8</mn></msub><annotation encoding="application/x-tex">I_8</annotation></semantics></math>
+is the pole term minus the first eight terms, then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mn>8</mn></msub><mo>−</mo><msub><mi>R</mi><mn>8</mn></msub><mo>≤</mo><mi>I</mi><mo>≤</mo><msub><mi>I</mi><mn>8</mn></msub></mrow><annotation encoding="application/x-tex">I_8-R_8\leq I\leq I_8</annotation></semantics></math>.
+The omitted nontrivial zeros are handled separately by equation (11) of
+the article. Its nonnegative-weight argument uses global RH. Tail
+allowances for a different
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>,
+cutoff, or kernel cannot be inferred from this table.</p>
+<div id="tab:anchor" class="table-scroll">
+<table>
+<caption>Table S1. Anchor diagnostics and stored allowances for the omitted
+nontrivial zeros. Values are rounded for display. The full stored values
+appear in S2.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mn>0</mn></msub><annotation encoding="application/x-tex">I_0</annotation></semantics></math>
+(diagnostic)</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>−</mo><mn>2</mn><msub><mo>∑</mo><mrow><mi>r</mi><mo>≤</mo><mi>N</mi></mrow></msub><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ξ</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I_0-2\sum_{r\le N}F(\xi_r)</annotation></semantics></math></th>
+<th style="text-align: right;">Stored allowance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10.5855910393</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.42867</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.42867\cdot10^{-1}</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.42867</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.42867\cdot10^{-1}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10.1702840878</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.81486</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.81486\cdot10^{-3}</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.81498</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.81498\cdot10^{-3}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10.0347767660</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.42135</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">8.42135\cdot10^{-5}</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.43448</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">8.43448\cdot10^{-5}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9.9283388042</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.99954</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.99954\cdot10^{-6}</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.14587</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.14587\cdot10^{-6}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9.8405939398</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.91743</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.91743\cdot10^{-7}</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.51638</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.51638\cdot10^{-7}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9.7010053014</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.47473</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.47473\cdot10^{-10}</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.84492</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.84492\cdot10^{-7}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The script <code>anchor_diagnostic.py</code> uses a positive spline
+recurrence and Gauss–Legendre quadrature with 24 and 40 nodes on each
+unit interval at 60 decimal digits. It computes the known weight sum
+separately in extended precision at the binary64 centers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ξ</mi><mi>r</mi></msub><annotation encoding="application/x-tex">\xi_r</annotation></semantics></math>.
+All six nominal residuals were below the stored allowances before
+display rounding. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">q=4</annotation></semantics></math>
+the difference was about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.56</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">7.56\times10^{-8}</annotation></semantics></math>.
+This calculation is a cross-check of formulas and scale. The nominal
+residual is neither the true omitted mass nor a certified upper
+bound.</p>
+<h2 data-number="3" id="numerical-contract"><span class="header-section-number">3</span> Numerical contract</h2>
+<h3 data-number="3.1" id="gridded-transforms"><span class="header-section-number">3.1</span> Gridded transforms</h3>
+<p>For each shape let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>k</mi><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">d=k/T</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>q</mi><mi>d</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">h=qd/2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>d</mi><mi>/</mi><msub><mi>β</mi><mi>q</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m=d/\beta_q(0)</annotation></semantics></math>.
+RC2 uses a Gaussian spread, a radix-2 transform and a Gaussian gather
+for the known sum. In the global bank the transform length is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>24</mn></msup><annotation encoding="application/x-tex">2^{24}</annotation></semantics></math>.
+Two refined transforms of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>20</mn></msup><annotation encoding="application/x-tex">2^{20}</annotation></semantics></math>
+cover
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><msup><mn>2</mn><mn>18</mn></msup><mo>,</mo><msup><mn>2</mn><mn>19</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[2^{18},2^{19}-1]</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><msup><mn>2</mn><mn>19</mn></msup><mo>,</mo><msup><mn>10</mn><mn>6</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[2^{19},10^6]</annotation></semantics></math>.
+A midpoint and its error radius are replaced together only where the new
+radius is smaller. With this rule both banks contain repeated rows.</p>
+<p>The following formulas specify the recorded allowances, with
+elementary operations understood in the working precision. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>W</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat W</annotation></semantics></math>
+be the computed sum of the first
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+weights,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mo>*</mo></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>−</mi><mn>53</mn></mrow></msup></mrow><annotation encoding="application/x-tex">u_*=2^{-53}</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mover><mi>I</mi><mo accent="true">̂</mo></mover><mn>0</mn><mo>+</mo></msubsup><annotation encoding="application/x-tex">\widehat I_0^+</annotation></semantics></math>
+the upper interval endpoint converted to binary64. Define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>W</mi></msub><mo>=</mo><mi>N</mi><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>11</mn></mrow></msup><mo>+</mo><mn>16</mn><mi>N</mi><msub><mi>u</mi><mo>*</mo></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mover><mi>Q</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo>=</mo><mo>max</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><msubsup><mover><mi>I</mi><mo accent="true">̂</mo></mover><mn>0</mn><mo>+</mo></msubsup><mo>−</mo><mn>2</mn><mover><mi>W</mi><mo accent="true">̂</mo></mover><mo>+</mo><mn>2</mn><msub><mi>e</mi><mi>W</mi></msub><mo>+</mo><mn>2</mn><mi>δ</mi><mi>N</mi><mi>m</mi><mi>h</mi><mo>+</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">e_W=Nm(1+10^{-10})(10^{-11}+16Nu_*),\qquad
+ \widehat Q_0=\max\{0,\widehat I_0^+-2\widehat W+2e_W+2\delta Nmh+10^{-12}\}.</annotation></semantics></math>
+The sum uses extended precision before conversion. The stored radius at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo>log</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">s=\log n</annotation></semantics></math>
+adds to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>Q</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><annotation encoding="application/x-tex">\widehat Q_0</annotation></semantics></math>
+the transform allowance in Table <a href="#tab:radii" data-reference-type="ref" data-reference="tab:radii">S2</a>, equation
+(13) of the article with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mo>+</mo></msub><mo>=</mo><mover><mi>W</mi><mo accent="true">̂</mo></mover><mo>+</mo><msub><mi>e</mi><mi>W</mi></msub></mrow><annotation encoding="application/x-tex">W_+=\widehat W+e_W</annotation></semantics></math>,
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>8</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>11</mn></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>I</mi><mn>8</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><msub><mi>R</mi><mn>8</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>+</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">R_8(s)+10^{-11}\bigl(1+|I_8(s)|+R_8(s)\bigr)+10^{-10}.</annotation></semantics></math>
+These expressions describe the code. The outward effect of the
+conversion and the adequacy of the allowances are part of premises (A3)
+and (A4).</p>
+<p>For the Gaussian
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>x</mi><mn>2</mn></msup><mi>/</mi><mn>4</mn></mrow></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msqrt><mi>π</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G_0(x)=e^{-x^2/4}/(2\sqrt\pi)</annotation></semantics></math>,
+Poisson summation gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" id="eq:s-9"><semantics><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>ℤ</mi></mrow></munder><msub><mi>G</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>j</mi><mi>a</mi></mrow></msup><mo>=</mo><munder><mo>∑</mo><mrow><mi>ν</mi><mo>∈</mo><mi>ℤ</mi></mrow></munder><msup><mi>e</mi><mrow><mi>i</mi><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mn>2</mn><mi>π</mi><mi>ν</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mn>2</mn><mi>π</mi><mi>ν</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:s-9}
+ \sum_{j\in\mathbb Z}G_0(j-x)e^{ija}
+ =\sum_{\nu\in\mathbb Z}e^{ix(a+2\pi\nu)}e^{-(a+2\pi\nu)^2}.</annotation></semantics></math><span class="equation-number" aria-label="Equation S9">(S9)</span>
+After multiplication by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><msup><mi>a</mi><mn>2</mn></msup></msup><annotation encoding="application/x-tex">e^{a^2}</annotation></semantics></math>,
+the absolute contribution of the other images for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>A</mi><mo>&lt;</mo><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">|a|\leq A&lt;\pi/2</annotation></semantics></math>
+is at most
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>π</mi><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>π</mi><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">r(A)=\frac{2\exp(-4\pi^2+4\pi A)}{1-\exp(-4\pi^2+4\pi A)}.</annotation></semantics></math>
+Indeed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mn>2</mn><mi>π</mi><mi>ν</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup><mo>≥</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>ν</mi><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>π</mi><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(a+2\pi\nu)^2-a^2\geq|\nu|(4\pi^2-4\pi A)</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\nu\ne0</annotation></semantics></math>.
+This ideal identity covers neither finite Gaussian windows nor
+floating-point error.</p>
+<p>RC2 uses 29 nodes per window. The recorded global and segmented
+budgets include aliasing, discarded Gaussian tails, coordinate and phase
+errors, accumulation, interpolation, transform and weight errors. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Θ</mi><annotation encoding="application/x-tex">\Theta</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>
+the respective bounds on the two phase arguments, the alias allowance
+includes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(\Theta)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><msup><mi>Θ</mi><mn>2</mn></msup></msup><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Φ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">e^{\Theta^2}r(\Phi)</annotation></semantics></math>.
+The stored metadata include the components, transform sizes and
+diagnostic sample errors. Sample agreement does not establish a bound at
+all centers.</p>
+<div id="tab:radii" class="table-scroll">
+<table>
+<caption>Table S2. Recorded transform error radii, multiplied by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>6</mn></msup><annotation encoding="application/x-tex">10^6</annotation></semantics></math>
+and rounded. These entries concern the doubled known sum and exclude the
+omitted spectrum.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math></th>
+<th style="text-align: right;">Global</th>
+<th style="text-align: right;">First segment</th>
+<th style="text-align: right;">Second segment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.964853</td>
+<td style="text-align: right;">0.963696</td>
+<td style="text-align: right;">0.959686</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2.977049</td>
+<td style="text-align: right;">1.460145</td>
+<td style="text-align: right;">1.454069</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3.415720</td>
+<td style="text-align: right;">1.675298</td>
+<td style="text-align: right;">1.668327</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">3.804157</td>
+<td style="text-align: right;">1.865814</td>
+<td style="text-align: right;">1.858050</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4.156564</td>
+<td style="text-align: right;">2.038658</td>
+<td style="text-align: right;">2.030175</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">4.784290</td>
+<td style="text-align: right;">2.346537</td>
+<td style="text-align: right;">2.336773</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 data-number="3.2" id="direct-sums-and-integer-rows"><span class="header-section-number">3.2</span> Direct sums and integer
+rows</h3>
+<p>Two auxiliary lists use direct sums at selected centers for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>,</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>12</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(q,k)=(10,5),(12,5),(16,5)</annotation></semantics></math>.
+The first includes 1,308 signed rows at 228 centers. All are present in
+the second list of 1,854 rows at 319 centers. The working model assumes
+binary64 weights, extended-precision phase computation and accumulation
+with a 64-bit significand, rounding to nearest and no unsafe
+reassociation or contraction. It assigns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math>
+to the doubled known sum and separately to the undoubled weight sum. The
+direct rows inherit the omitted-spectrum and coefficient bounds.
+Interval evaluation of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mn>8</mn></msub><annotation encoding="application/x-tex">I_8</annotation></semantics></math>
+and the one-sided remainder produces the two right-hand endpoints.</p>
+<p>With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msup><mn>10</mn><mn>9</mn></msup></mrow><annotation encoding="application/x-tex">S=10^9</annotation></semantics></math>,
+an approximate coefficient
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>c</mi><mo accent="true">̃</mo></mover><mi>j</mi></msub><annotation encoding="application/x-tex">\widetilde c_j</annotation></semantics></math>
+and the implemented allowance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϵ</mi><mi>j</mi></msub><mo>=</mo><mn>2</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mover><mi>a</mi><mo accent="true">̃</mo></mover><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\epsilon_j=2\cdot10^{-10}(1+\widetilde a_j)</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>a</mi><mo accent="true">̃</mo></mover><mi>j</mi></msub><annotation encoding="application/x-tex">\widetilde a_j</annotation></semantics></math>
+approximates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msqrt><mi>j</mi></msqrt></mrow><annotation encoding="application/x-tex">\log(j)/\sqrt j</annotation></semantics></math>,
+the coefficient integers are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML" id="eq:s-10"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msubsup><mi>c</mi><mi>j</mi><mo>−</mo></msubsup></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>max</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mo stretchy="false" form="prefix">⌊</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>c</mi><mo accent="true">̃</mo></mover><mi>j</mi></msub><mo>−</mo><msub><mi>ϵ</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⌋</mo><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msubsup><mi>c</mi><mi>j</mi><mo>+</mo></msubsup></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>c</mi><mo accent="true">̃</mo></mover><mi>j</mi></msub><mo>+</mo><msub><mi>ϵ</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⌉</mo><mo>+</mo><mn>1</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\label{eq:s-10}
+\begin{aligned}
+ c_j^-&amp;=\max\{0,\lfloor S(\widetilde c_j-\epsilon_j)\rfloor-1\},\\
+ c_j^+&amp;=\lceil S(\widetilde c_j+\epsilon_j)\rceil+1 .
+\end{aligned}</annotation></semantics></math><span class="equation-number" aria-label="Equation S10">(S10)</span> The upper endpoint is
+rounded upward with two further integer units and the lower endpoint
+downward with two further units. The row generator pads the support by
+taking the radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><mi>n</mi><mi>h</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⌉</mo><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\lceil nh/(1-h)\rceil+2</annotation></semantics></math>,
+clipped to the guard. The actual support fits since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>h</mi></msup><mo>≤</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">e^h\leq(1-h)^{-1}</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>h</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\leq h&lt;1</annotation></semantics></math>.
+Validity of all implemented floating-point allowances, including
+coefficient evaluation near the support boundary, remains a premise.</p>
+<p>The principal code locations are <code>anchor.py</code>,
+<code>spectral.py</code> and <code>rows.py</code> in the
+<code>zeta</code> directory, <code>prepare80.py</code> and
+<code>refine80.py</code> for the two banks, and <code>direct.c</code>
+and <code>aps_global.py</code> for the auxiliary rows. Historical
+numerical notes in S3 give the source error budgets. Parameters from
+older experiments in those notes are superseded by the six shapes and
+finite alphabet used here.</p>
+<h2 data-number="4" id="inspecting-a-certificate"><span class="header-section-number">4</span> Inspecting a certificate</h2>
+<p>An array position
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+corresponds to the integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>j</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n=j+2</annotation></semantics></math>.
+A stored pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>,</mo><msub><mi>U</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">L_j,U_j</annotation></semantics></math>
+selects the inclusive indices of
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>H</mi><mi>/</mi><mn>19</mn><mo>,</mo><mi>H</mi><mi>/</mi><mn>18</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>H</mi><mi>/</mi><mn>2</mn><mo>,</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mo>=</mo><mn>232</mn><mo>,</mo><mn>792</mn><mo>,</mo><mn>560</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">(0,H/19,H/18,\ldots,H/2,H),\qquad H=232{,}792{,}560.</annotation></semantics></math>
+Indices start at zero. A prime label is assigned when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>=</mo><mn>19</mn></mrow><annotation encoding="application/x-tex">L_j=19</annotation></semantics></math>,
+a composite label when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>j</mi></msub><mo>&lt;</mo><mn>19</mn></mrow><annotation encoding="application/x-tex">U_j&lt;19</annotation></semantics></math>.
+The class is unresolved when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>&lt;</mo><mn>19</mn><mo>=</mo><msub><mi>U</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">L_j&lt;19=U_j</annotation></semantics></math>.
+A singleton has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>=</mo><msub><mi>U</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">L_j=U_j</annotation></semantics></math>.
+Notice that the stored entries are indices. Treating them as scaled
+amplitudes would change the inequalities.</p>
+<h3 data-number="4.1" id="the-seven-row-example"><span class="header-section-number">4.1</span> The seven-row example</h3>
+<p>A signed row has identifier
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>2</mn><mi>i</mi><mo>+</mo><mi>σ</mi></mrow><annotation encoding="application/x-tex">12(n-2)+2i+\sigma</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">i=0,\ldots,5</annotation></semantics></math>
+indexes the six shapes in increasing order of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sigma=0,1</annotation></semantics></math>
+selects the upper and negated lower row respectively. The first proof
+after the refined scalar pass restricts the target at 463,451 from
+indices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>18</mn><mo>,</mo><mn>19</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[18,19]</annotation></semantics></math>
+to index 18 to test the composite case. At this root the union of the
+seven supports has 43 coordinates.</p>
+<div id="tab:example" class="table-scroll">
+<table>
+<caption>Table S3. The exact witness from Example 1 of the article. Each
+single-row gap uses multiplier 1.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Row identifier</th>
+<th style="text-align: right;">Positive multiplier</th>
+<th style="text-align: right;">Single-row gap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">5561312</td>
+<td style="text-align: right;">87682551891307819696128</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>5241790073520</mn></mrow><annotation encoding="application/x-tex">-5241790073520</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5561347</td>
+<td style="text-align: right;">3789681855076863836160</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4959994679640</mn></mrow><annotation encoding="application/x-tex">-4959994679640</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5561392</td>
+<td style="text-align: right;">31208100964263366656</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4524685163238240</mn></mrow><annotation encoding="application/x-tex">-4524685163238240</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5561429</td>
+<td style="text-align: right;">649788866783060608</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>10719354049611480</mn></mrow><annotation encoding="application/x-tex">-10719354049611480</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5561464</td>
+<td style="text-align: right;">56415095839489096</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>5874562969034760</mn></mrow><annotation encoding="application/x-tex">-5874562969034760</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5561527</td>
+<td style="text-align: right;">107155470639767952</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>723021777616320</mn></mrow><annotation encoding="application/x-tex">-723021777616320</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5561576</td>
+<td style="text-align: right;">4195139733276190720</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>5243303225160</mn></mrow><annotation encoding="application/x-tex">-5243303225160</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To check the example multiply the signed integer rows by the listed
+multipliers and add coefficients for each coordinate before taking the
+endpoint minima. Subtract the combined right side. The result is the
+positive integer in the article. Summing the separately minimized gaps
+instead would give a different quantity and would miss the
+contradiction. In S2, <code>check_example.py</code> needs only the
+Python standard library and <code>example.json</code>. A separate
+extraction script ties the example to the regenerated refined bank and
+parent domains. The short checker by itself accepts these premises as
+data.</p>
+<h3 data-number="4.2" id="dependency-order"><span class="header-section-number">4.2</span> Dependency order</h3>
+<p>The 54 entries of the stage log are in execution order. They do not
+form a single chain of monotonically growing prefixes. The two auxiliary
+sets are recomputed before use, and several paths share parents. The
+intersections take the maximum of lower indices and the minimum of upper
+indices.</p>
+<div id="tab:dep" class="table-scroll">
+<table>
+<caption>Table S4. Selected endpoints and parent relations. The two auxiliary
+lists are designated APS1 and APS2 in the verification code.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Stages</th>
+<th style="text-align: left;">Operation</th>
+<th style="text-align: left;">Parent or input</th>
+<th style="text-align: right;">Endpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Bank regeneration</td>
+<td style="text-align: left;">Raw ordinates</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Root and local trees</td>
+<td style="text-align: left;">Uniform alphabet</td>
+<td style="text-align: right;">751,182</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3–18</td>
+<td style="text-align: left;">Local passes</td>
+<td style="text-align: left;">Stage 2</td>
+<td style="text-align: right;">784,102</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">19</td>
+<td style="text-align: left;">Combined rows</td>
+<td style="text-align: left;">Stage 18</td>
+<td style="text-align: right;">784,102</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">20–31</td>
+<td style="text-align: left;">Bridge</td>
+<td style="text-align: left;">Stage 19</td>
+<td style="text-align: right;">797,548</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">32–33</td>
+<td style="text-align: left;">APS1 and APS2</td>
+<td style="text-align: left;">Raw ordinates and bank</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">34</td>
+<td style="text-align: left;">First path</td>
+<td style="text-align: left;">Stage 31 and APS2</td>
+<td style="text-align: right;">797,886</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">35–43</td>
+<td style="text-align: left;">Second path</td>
+<td style="text-align: left;">Stage 31</td>
+<td style="text-align: right;">797,548</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">44–52</td>
+<td style="text-align: left;">Third path</td>
+<td style="text-align: left;">Stage 19 and APS1</td>
+<td style="text-align: right;">784,102</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">53</td>
+<td style="text-align: left;">Intersection</td>
+<td style="text-align: left;">Stages 34, 43 and 52</td>
+<td style="text-align: right;">834,130</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">54</td>
+<td style="text-align: left;">Transport of 46 lemmas</td>
+<td style="text-align: left;">Stage 53 and APS2</td>
+<td style="text-align: right;">901,426</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In the final report <code>target_unknown</code> counts unresolved
+positions only through 901,426. Its value zero must be read together
+with <code>unknown</code>, which counts all 19,006 undecided coordinates
+through one million. The recorded stage history and terminal domain
+files in S2 distinguish these scopes.</p>
+<h2 data-number="5" id="reproducibility-and-limits"><span class="header-section-number">5</span> Reproducibility and limits</h2>
+<p>The original replay on 18 December 2026 used the supplied verifier.
+The 19 December test used the verification-only derivative in S3, with
+the same mathematical checks and an additional serialization of the
+recomputed terminal arrays. The launcher verifies the distribution
+manifest and makes a working copy before starting the timer. The two
+recorded durations, 508.815 and 382.967 seconds, are elapsed times for
+the 54 stages. A successful comparison requires a new successful process
+exit and report. Reference files already present in the distribution are
+insufficient.</p>
+<h3 data-number="5.1" id="data-identifiers"><span class="header-section-number">5.1</span> Data identifiers</h3>
+<p>Each value below is a SHA-256 digest of the indicated bytes. Newline
+and whitespace normalization are excluded from the decompressed
+digest.</p>
+<div class="flushleft">
+<p>RC2 compressed input, <code>zeros6.gz</code><br>
+<code>6acacb4707c429bf368f32823a8eef0e0737b6318d3e144c78975a4986d155da</code><br>
+RC2 decompressed input<br>
+<code>2ef7b752c2f17405222e670a61098250c8e4e09047f823f41e2b41a7b378e7c6</code><br>
+Comparison file, <code>zeros_platt_full.dat</code><br>
+<code>aee547e1cb211c745f6d2aa752967ea336b27f01807b7a47bb61d1ddb663fe6e</code><br>
+Merged domains before transport<br>
+<code>1755a05a3c89a56242b875cdfa02a3ef58dcc68501c669957f8755503b6bbc67</code><br>
+Terminal domains, <code>transport/final.npz</code> and
+<code>transport/recomputed.npz</code><br>
+<code>7d26e492e36674324cb8e2b8997de0f8677bb092d3b766965244203fd11eec79</code></p>
+</div>
+<h3 data-number="5.2" id="comparison-and-evaluation"><span class="header-section-number">5.2</span> Comparison and evaluation</h3>
+<p>The cross-file check compares decimal records
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>/</mi><msup><mn>10</mn><mn>9</mn></msup></mrow><annotation encoding="application/x-tex">a/10^9</annotation></semantics></math>
+to centers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>/</mi><msup><mn>2</mn><mn>101</mn></msup></mrow><annotation encoding="application/x-tex">b/2^{101}</annotation></semantics></math>
+from a merged binary archive attributed to Platt/LMFDB. It compares the
+integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>101</mn></msup><mi>a</mi></mrow><annotation encoding="application/x-tex">2^{101}a</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>9</mn></msup><mi>b</mi></mrow><annotation encoding="application/x-tex">10^9 b</annotation></semantics></math>.
+Binary64 values in this range are also represented exactly on that
+common scale. The largest decimal discrepancy occurs at index 1,833,069,
+the largest binary64-to-center discrepancy at 1,954,351, and the largest
+conversion discrepancy at 1,996,797. Indices here are one-based. The
+comparison file was not an input to proof replay.</p>
+<p>The separate arithmetic feasibility check evaluates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>−</mo><msup><mi>a</mi><mi>𝖳</mi></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">b-a^{\mathsf T}x</annotation></semantics></math>
+for every signed integer row on the reference amplitude vector. The two
+banks account for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>6</mn><mo>⋅</mo><mn>2</mn><mo>⋅</mo><mn>999</mn><mo>,</mo><mn>999</mn></mrow><annotation encoding="application/x-tex">2\cdot6\cdot2\cdot999{,}999</annotation></semantics></math>
+instances, plus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>308</mn><mo>+</mo><mn>1</mn><mo>,</mo><mn>854</mn></mrow><annotation encoding="application/x-tex">1{,}308+1{,}854</annotation></semantics></math>
+auxiliary rows. This totals 24,003,138 with repetitions. The minimum
+integer slacks were
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>055</mn><mo>,</mo><mn>714</mn><mo>,</mo><mn>259</mn><mo>,</mo><mn>600</mn></mrow><annotation encoding="application/x-tex">1{,}055{,}714{,}259{,}600</annotation></semantics></math>
+(global),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>682</mn><mo>,</mo><mn>780</mn><mo>,</mo><mn>578</mn><mo>,</mo><mn>480</mn></mrow><annotation encoding="application/x-tex">682{,}780{,}578{,}480</annotation></semantics></math>
+(refined) and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>185</mn><mo>,</mo><mn>535</mn><mo>,</mo><mn>670</mn><mo>,</mo><mn>320</mn></mrow><annotation encoding="application/x-tex">185{,}535{,}670{,}320</annotation></semantics></math>
+(both auxiliary lists). They are in the scaled integer units of equation
+(15) of the article. They are not bounds on errors of the underlying
+transform.</p>
+<h3 data-number="5.3" id="guide-to-the-electronic-supplements"><span class="header-section-number">5.3</span> Guide to the electronic
+supplements</h3>
+<p>S2 contains the reports, 54 logs per dated execution, scripts for the
+checks, final snapshots and figure data. Its README separates the tests
+runnable from S2 alone from the tests requiring the regenerable S3
+inputs. S3 includes the fixed proof data and checker, without the
+discovery engine. It is a controlled review copy. The two replays are
+within one implementation family. No general-purpose cold-start
+rediscovery, independent verification of all enclosures, or systematic
+exclusion of information leakage during discovery follows from these
+tests.</p>
+<h2 id="references">References</h2><ol class="references"><li id="ref-cm"><p>E. Carneiro and M. B. Milinovich, <em>On Littlewood’s estimate for
+the modulus of the zeta function on the critical line</em>, Constructive
+Theory of Functions, Lozenets 2023, Sofia, 2024, 1–16, Lemma 2.2.</p>
+</li><li id="ref-dlmf"><p>National Institute of Standards and Technology, <em>Digital Library
+of Mathematical Functions</em>, <a
+href="https://dlmf.nist.gov/5.9.E16">Eq. 5.9.16</a>.</p>
+</li></ol></article><footer>HTML reading edition converted from the version 1.0 authoritative LaTeX sources; use the archived original PDF for formal pagination and citation. <a href="https://doi.org/10.5281/zenodo.25418230">Original preprint and electronic supplements</a>.</footer></main></body></html>
