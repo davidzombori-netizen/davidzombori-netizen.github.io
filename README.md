@@ -2,7 +2,7 @@
 
 [![DOI 10.5281/zenodo.25418230](https://zenodo.org/badge/DOI/10.5281/zenodo.25418230.svg)](https://doi.org/10.5281/zenodo.25418230)
 
-**[Academic research page](https://davidzombori-netizen.github.io/)** · **[Full manuscript (PDF)](https://davidzombori-netizen.github.io/Zeta_Prism_manuscript.pdf)** · **[Zenodo record](https://doi.org/10.5281/zenodo.25418230)**
+**[Academic research page](https://davidzombori-netizen.github.io/)** · **[Full manuscript (HTML)](https://davidzombori-netizen.github.io/manuscript.html)** · **[Supplement S1 (HTML)](https://davidzombori-netizen.github.io/supplement-s1.html)** · **[Full manuscript (PDF)](https://davidzombori-netizen.github.io/Zeta_Prism_manuscript.pdf)** · **[Zenodo record](https://doi.org/10.5281/zenodo.25418230)**
 
 Independent mathematical and computational research by **Dejvid Zombori (David Zombori)** · [ORCID 0009-0002-8512-1102](https://orcid.org/0009-0002-8512-1102).
 
@@ -19,8 +19,14 @@ The ζ-Prism framework studies conditional prime number reconstruction from fini
 | Nominal Fourier scale ratio | 5.00121× |
 | Resolved labels through 1,000,000 | 980,993 / 999,999 |
 | Unresolved candidates | 19,006 |
+| Prime labels | 71,384 |
+| Composite labels | 909,609 |
+| Errors observed among resolved labels | 0 (separate arithmetic evaluation) |
+| Replay stages | 54 |
 
-These are conditional certificate-replay results, not a proof of RH. Independent verification of numerical enclosures and autonomous certificate rediscovery remain open. The original Zenodo deposit contains the authoritative manuscript and supplementary materials. This repository hosts an identical public copy of the preprint PDF and the academic landing page; it does not contain unreleased software or restricted datasets.
+These are conditional certificate-replay results, not a proof of RH. Independent verification of numerical enclosures and autonomous certificate rediscovery remain open. The original Zenodo deposit contains the authoritative manuscript and supplementary materials. This repository hosts HTML reading versions of the manuscript and Supplement S1 with the original PDFs and academic landing page; it does not contain unreleased software or restricted datasets.
+
+[Full results and tables](https://davidzombori-netizen.github.io/manuscript.html#sec:results) · [Supplement S1: analytic details and verification record](https://davidzombori-netizen.github.io/supplement-s1.html) · [Original S2 archive and metadata](https://zenodo.org/records/25418230). S3 remains controlled-access.
 
 ## Research questions: reconstructing primes from zeta zeros
 
